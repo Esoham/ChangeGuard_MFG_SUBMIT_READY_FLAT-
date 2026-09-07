@@ -1,0 +1,177 @@
+{
+  "change": {
+    "change_id": "EC-1012",
+    "tenant_id": "NORTHSTAR-MFG",
+    "part_number": "P-1200",
+    "old_revision": "A",
+    "new_revision": "B",
+    "effective_date": "2026-09-10",
+    "reason": "Tolerance defect correction",
+    "severity": "quality",
+    "use_up_allowed": false,
+    "serial_cutover": null,
+    "old_qty": null,
+    "new_qty": null
+  },
+  "release_status": "HOLD",
+  "risk_level": "HIGH",
+  "evidence": [
+    {
+      "impact_id": "inventory:P-1200:A:quarantine",
+      "source_type": "Inventory",
+      "source_key": "P-1200@MRB",
+      "finding": "18.0 unit(s) of superseded Rev A remain available; use-up is not allowed.",
+      "expected": "Rev B or controlled disposition",
+      "observed": "Rev A / AVAILABLE",
+      "critical": true,
+      "confidence": 1.0,
+      "source_record": {
+        "id": 5,
+        "tenant_id": "NORTHSTAR-MFG",
+        "part_number": "P-1200",
+        "revision": "A",
+        "qty_on_hand": 18.0,
+        "location": "MRB",
+        "status": "AVAILABLE"
+      }
+    },
+    {
+      "impact_id": "po:PO-1200:stale_revision",
+      "source_type": "PurchaseOrder",
+      "source_key": "PO-1200",
+      "finding": "PO-1200 commits 75.0 unit(s) of Rev A with status OPEN after the change becomes effective.",
+      "expected": "B",
+      "observed": "A",
+      "critical": true,
+      "confidence": 1.0,
+      "source_record": {
+        "id": 6,
+        "tenant_id": "NORTHSTAR-MFG",
+        "po_number": "PO-1200",
+        "part_number": "P-1200",
+        "revision": "A",
+        "qty": 75.0,
+        "status": "OPEN",
+        "supplier": "ForgeCo",
+        "expected_date": "2026-09-18"
+      }
+    },
+    {
+      "impact_id": "wo:WO-1200:issued_old_revision",
+      "source_type": "WorkOrder",
+      "source_key": "WO-1200",
+      "finding": "WO-1200 has old-revision material issued to production.",
+      "expected": "B",
+      "observed": "A",
+      "critical": true,
+      "confidence": 1.0,
+      "source_record": {
+        "id": 10,
+        "tenant_id": "NORTHSTAR-MFG",
+        "wo_number": "WO-1200",
+        "assembly": "ASM-1200",
+        "part_number": "P-1200",
+        "revision": "A",
+        "qty": 9.0,
+        "status": "ACTIVE",
+        "material_issued": 1,
+        "start_date": "2026-09-09",
+        "serial_start": null,
+        "serial_end": null,
+        "substituted_part": null
+      }
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Quarantine or disposition P-1200@MRB before release.",
+      "rationale": "18.0 unit(s) of superseded Rev A remain available; use-up is not allowed.",
+      "evidence_ids": [
+        "inventory:P-1200:A:quarantine"
+      ],
+      "requires_human_approval": true
+    },
+    {
+      "action": "Review supplier commitment PO-1200; revise, return, or approve deviation.",
+      "rationale": "PO-1200 commits 75.0 unit(s) of Rev A with status OPEN after the change becomes effective.",
+      "evidence_ids": [
+        "po:PO-1200:stale_revision"
+      ],
+      "requires_human_approval": true
+    },
+    {
+      "action": "Place WO-1200 on controlled review before continuing production.",
+      "rationale": "WO-1200 has old-revision material issued to production.",
+      "evidence_ids": [
+        "wo:WO-1200:issued_old_revision"
+      ],
+      "requires_human_approval": true
+    }
+  ],
+  "verifier_warnings": [],
+  "trace": [
+    {
+      "step": 1,
+      "agent": "Change Interpreter",
+      "decision": "Normalize EC-1012: P-1200 Rev A→B, effective 2026-09-10.",
+      "tool": "get_change",
+      "result_summary": "severity=quality; use_up_allowed=False"
+    },
+    {
+      "step": 2,
+      "agent": "Evidence Source Selector",
+      "decision": "Offline reproducibility mode selects the complete read-only evidence set.",
+      "tool": "deterministic policy",
+      "result_summary": "where_used, get_inventory, get_purchase_orders, get_work_orders, get_quality_docs, get_substitution_rules"
+    },
+    {
+      "step": 3,
+      "agent": "Impact & Reconciliation Investigator",
+      "decision": "Check every released BOM that uses the changed part.",
+      "tool": "where_used",
+      "result_summary": "1 BOM row(s) found"
+    },
+    {
+      "step": 4,
+      "agent": "Impact & Reconciliation Investigator",
+      "decision": "Check revision-controlled on-hand inventory and disposition rules.",
+      "tool": "get_inventory",
+      "result_summary": "1 inventory row(s) found"
+    },
+    {
+      "step": 5,
+      "agent": "Impact & Reconciliation Investigator",
+      "decision": "Check open and in-transit supplier commitments against effectivity.",
+      "tool": "get_purchase_orders",
+      "result_summary": "1 purchase-order row(s) found"
+    },
+    {
+      "step": 6,
+      "agent": "Impact & Reconciliation Investigator",
+      "decision": "Check production orders, issued material, serial effectivity, and substitutions.",
+      "tool": "get_work_orders",
+      "result_summary": "1 work-order row(s) found"
+    },
+    {
+      "step": 7,
+      "agent": "Impact & Reconciliation Investigator",
+      "decision": "Check active inspection and work-instruction revisions.",
+      "tool": "get_quality_docs",
+      "result_summary": "1 quality document row(s) found"
+    },
+    {
+      "step": 8,
+      "agent": "Disposition Planner",
+      "decision": "Convert 3 verified conflict(s) into a human-controlled release decision.",
+      "tool": null,
+      "result_summary": "release_status=HOLD; risk=HIGH; recommendations=3"
+    },
+    {
+      "step": 9,
+      "agent": "Independent Verifier",
+      "decision": "Challenge every finding for source support, uniqueness, and approval safety.",
+      "tool": "evidence_validation",
+      "result_summary": "PASS"
+    }
+  ]
+}

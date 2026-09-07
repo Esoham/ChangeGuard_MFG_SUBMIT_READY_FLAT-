@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ChangeGuard MFG — EC-1012</title>
+<style>
+:root{--bg:#f6f7f8;--panel:#fff;--ink:#161b22;--muted:#68707b;--line:#dfe3e8;--hold:#8b1e1e;--holdbg:#fff2f2;--pass:#17643a;--passbg:#eef9f2;--nav:#121820;--accent:#244d74}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{height:72px;background:var(--nav);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 46px;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.brand{font-weight:780;font-size:20px;letter-spacing:.01em}.brand span{font-weight:500;color:#b7c1cc;font-size:13px;margin-left:10px}.tenant{font-size:12px;letter-spacing:.13em;color:#c7d0da}
+main{max-width:1160px;margin:28px auto 60px;padding:0 24px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:800}.top{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:8px 0 18px}.top h1{font-size:27px;margin:0}.top p{margin:3px 0 0;color:var(--muted)}
+button{background:var(--accent);border:0;color:white;border-radius:8px;padding:11px 16px;font-weight:700}.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,.03)}.label{font-size:10px;letter-spacing:.11em;color:var(--muted);font-weight:800;text-transform:uppercase}.value{margin-top:5px;font-weight:740;font-size:16px}
+.statusgrid{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:14px 0}.status{background:var(--holdbg);border-color:#efcaca}.status .big{font-size:39px;letter-spacing:.10em;color:var(--hold);font-weight:850;margin:2px 0}.pass{background:var(--passbg);border-color:#cbe9d6}.pass .value{color:var(--pass);font-size:24px}.muted{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-top:22px}.tab{padding:10px 1px;font-weight:700;color:var(--muted)}.tab.active{color:var(--ink);border-bottom:3px solid var(--accent)}
+.finding{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:start;margin-top:11px}.num{width:34px;height:34px;border-radius:8px;background:#eef1f4;display:grid;place-items:center;font-weight:800}.finding h3{font-size:15px;margin:0 0 5px}.finding p{margin:0 0 9px;color:#353d46}.pill{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;background:#f0f2f5;border:1px solid #e0e4e8;padding:5px 7px;border-radius:6px;color:#4a5560}.compare{display:flex;gap:34px;font-size:12px;color:var(--muted)}.compare b{color:var(--ink)}
+.footer{display:flex;align-items:center;justify-content:space-between;margin-top:22px}.footer .safety{font-size:12px;color:var(--muted)}.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:800px){.grid5{grid-template-columns:repeat(2,1fr)}.statusgrid{grid-template-columns:1fr}header{padding:0 18px}.top{align-items:start;flex-direction:column}.finding{grid-template-columns:40px 1fr}.finding>.pill{grid-column:2}.tabs{overflow:auto}.tenant{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">ChangeGuard MFG <span>Engineering Change Reconciliation</span></div><div class="tenant">NORTHSTAR-MFG</div></header>
+<main>
+  <div class="eyebrow">ENGINEERING CHANGE CONTROL / RELEASE REVIEW</div>
+  <div class="top"><div><h1>EC-1012 · Tolerance defect correction</h1><p>Review downstream synchronization before engineering release.</p></div><button>Analyze release readiness</button></div>
+  <section class="grid5">
+    <div class="card"><div class="label">Part</div><div class="value">P-1200</div></div>
+    <div class="card"><div class="label">Revision</div><div class="value">A → B</div></div>
+    <div class="card"><div class="label">Effective</div><div class="value">2026-09-10</div></div>
+    <div class="card"><div class="label">Severity</div><div class="value">QUALITY</div></div>
+    <div class="card"><div class="label">Use-up</div><div class="value">NO</div></div>
+  </section>
+  <section class="statusgrid">
+    <div class="card status"><div class="label">Release readiness</div><div class="big">HOLD</div><div class="muted">3 critical conflicts · HIGH risk</div></div>
+    <div class="card pass"><div class="label">Independent verifier</div><div class="value">PASS</div><div class="muted">Evidence integrity + human-approval gate</div></div>
+  </section>
+  <div class="tabs"><div class="tab active">Critical findings</div><div class="tab">Source evidence</div><div class="tab">Human actions</div><div class="tab">Agent trajectory</div><div class="tab">Export packet</div></div>
+
+  <div class="card finding"><div class="num">1</div><div><h3>Inventory · P-1200@MRB</h3><p>18 units of superseded Rev A remain available; use-up is not allowed.</p><div class="compare"><span>Expected: <b>Rev B or controlled disposition</b></span><span>Observed: <b>Rev A / AVAILABLE</b></span></div></div><div class="pill">inventory:P-1200:A:quarantine</div></div>
+  <div class="card finding"><div class="num">2</div><div><h3>Purchase Order · PO-1200</h3><p>PO-1200 commits 75 units of Rev A after the engineering change becomes effective.</p><div class="compare"><span>Expected: <b>Rev B</b></span><span>Observed: <b>Rev A / OPEN</b></span></div></div><div class="pill">po:PO-1200:stale_revision</div></div>
+  <div class="card finding"><div class="num">3</div><div><h3>Work Order · WO-1200</h3><p>Old-revision material has already been issued to active production.</p><div class="compare"><span>Expected: <b>Rev B</b></span><span>Observed: <b>Rev A / ACTIVE</b></span></div></div><div class="pill">wo:WO-1200:issued_old_revision</div></div>
+
+  <div class="footer"><div class="safety">Decision support only · no ERP/PLM write tools · qualified human retains final authority</div><div><button class="ghost">Export review packet</button></div></div>
+</main>
+</body>
+</html>

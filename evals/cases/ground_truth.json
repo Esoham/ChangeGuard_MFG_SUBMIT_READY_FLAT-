@@ -1,0 +1,47 @@
+{
+  "EC-1001": [
+    "bom:ASM-100:stale_revision",
+    "inventory:P-100:A:quarantine",
+    "po:PO-1001:stale_revision",
+    "wo:WO-1001:issued_old_revision",
+    "quality:QP-100:stale_revision"
+  ],
+  "EC-1002": [
+    "bom:ASM-200:stale_revision",
+    "po:PO-2001:stale_revision"
+  ],
+  "EC-1003": [
+    "po:PO-3001:in_transit_old_revision",
+    "wo:WO-3001:issued_old_revision",
+    "quality:WI-300:stale_revision"
+  ],
+  "EC-1004": [
+    "bom:ASM-400:stale_revision",
+    "wo:WO-400B:post_cutover_old_revision"
+  ],
+  "EC-1005": [
+    "bom:ASM-500:quantity_mismatch"
+  ],
+  "EC-1006": [
+    "substitution:WO-6002:unauthorized"
+  ],
+  "EC-1007": [
+    "quality:QP-700:stale_revision"
+  ],
+  "EC-1008": [
+    "inventory:P-800:A:quarantine"
+  ],
+  "EC-1009": [
+    "quality:QP-900:stale_revision"
+  ],
+  "EC-1010": [
+    "bom:ASM-1000A:stale_revision",
+    "wo:WO-1000:issued_old_revision"
+  ],
+  "EC-1011": [],
+  "EC-1012": [
+    "inventory:P-1200:A:quarantine",
+    "po:PO-1200:stale_revision",
+    "wo:WO-1200:issued_old_revision"
+  ]
+}
