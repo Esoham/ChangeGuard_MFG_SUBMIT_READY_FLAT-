@@ -2,6 +2,12 @@
 
 **Agentic Engineering Change Reconciliation for Manufacturing**
 
+> **Recruiter / AI generalist quick review (2–5 minutes):**
+> - **Problem:** an engineering change may be approved while ERP/BOM, inventory, orders, work-in-process, and quality records disagree.
+> - **Approach:** read-only evidence tools, configurable AI-assisted source selection, deterministic reconciliation rules, an independent verifier, and a human approval gate.
+> - **Proof:** [five-minute walkthrough](docs/JUDGE_WALKTHROUGH.md) · [architecture](docs/ARCHITECTURE.md) · [evaluation approach](docs/EVALUATION_PLAN.md) · [reproducible quick start](docs/REPRODUCTION.md).
+> - **Scope:** a synthetic manufacturing tenant and benchmark; **not** a production ERP integration or independently validated field performance.
+
 ChangeGuard MFG answers one operational question:
 
 > **Are engineering, ERP/BOM, inventory, purchasing, production, and quality synchronized enough for this engineering change to be released safely?**
