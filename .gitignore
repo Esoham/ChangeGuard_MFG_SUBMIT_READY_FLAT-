@@ -18,3 +18,5 @@ build/
 htmlcov/
 *.log
 *.tmp
+**/.streamlit/secrets.toml
+inventory_dashboard/local_data/

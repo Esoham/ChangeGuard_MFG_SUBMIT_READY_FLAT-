@@ -5,6 +5,9 @@ backgroundColor = "#F5F8F8"
 secondaryBackgroundColor = "#EAF1F1"
 textColor = "#142C34"
 [server]
+address = "127.0.0.1"
+enableCORS = true
+enableXsrfProtection = true
 headless = true
 maxUploadSize = 2
 [browser]

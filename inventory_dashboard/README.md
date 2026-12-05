@@ -22,6 +22,12 @@ python -m streamlit run dashboard.py --server.address 127.0.0.1
 
 This add-on does not modify the existing UI, seed database, or benchmark. The Northstar example uses the original fictional tenant and EC‑1012 part/revision identifiers; the simulated physical count records are new.
 
+## Security and data boundaries
+
+The public portfolio shows a screenshot and case study, not a hosted upload service. The Streamlit app defaults to loopback only and keeps its cross-origin and request-forgery protections on. Run it from `inventory_dashboard/` so Streamlit loads this project’s configuration. Do not bind it to a public interface or disable those protections. Use fictional or authorized CSVs only, and never commit real ERP exports, credentials, or Streamlit secrets. The app does not call an AI service or write back to the ERP.
+
+Dependency version updates are proposed by Dependabot for review. Run the test suite before merging updates.
+
 ## 60-second walkthrough
 
 1. Open **Northstar demo**. The synthetic ERP and count files produce 13 stock keys, 11 comparable counts, 7 exact matches, 17 confirmed units short, and 8 rows requiring review.
