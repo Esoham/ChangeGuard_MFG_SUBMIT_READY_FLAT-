@@ -134,3 +134,8 @@ The submission includes `evals/trajectories/verifier_injected_fault.md`, a delib
 ## Submission summary
 
 See [`SUBMISSION.md`](SUBMISSION.md) for the judge-facing one-page project story and [`docs/JUDGING_MAP.md`](docs/JUDGING_MAP.md) for a direct rubric-to-evidence map.
+
+
+## Inventory dashboard
+
+[Inventory Reconciliation Dashboard](inventory_dashboard/README.md) compares an ERP export against physical cycle counts by part, revision, and bin. See the screenshot, sample CSVs, SQL, and startup instructions. It uses fictional data and never changes inventory records.

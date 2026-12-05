@@ -1,0 +1,13 @@
+part_number,revision,location,qty_on_hand,min_qty
+P-1200,A,MRB,18,0
+P-1200,B,LINE-1,30,12
+P-100,A,A1,47,15
+P-200,C,B1,20,8
+P-310,A,A2,10,6
+P-410,B,A3,16,8
+P-520,A,B1,4,10
+P-611,D,LINE-1,12,5
+P-700,B,A2,0,4
+P-810,C,A3,7,4
+P-920,A,B2,21,10
+P-975,B,B2,14,5
